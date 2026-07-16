@@ -9,10 +9,13 @@
         <h1>My Blog</h1>
         <h1>Vince's First Blog</h1>
     </header>
-    <article>
-        <h2>My First Post</h2>
-        <p>Welcome to my first blog post! This is where I'll share my thoughts and experiences.</p>
-        <h2><a href=" ">Read More</a></h2>
-    </article>
+    
+        {% for post in posts %}
+        <article>
+            <time>published: {{ post.published_date }}</time>
+            <h2><a href="">{{ post.title }}</a></h2>
+            <p>{{ post.text|linebreaksbr }}</p>
+        </article>
+        {% endfor %}
 </body>
 </html>
